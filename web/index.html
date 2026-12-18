@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#181614">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Claude Remoto</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="v-login" class="view" hidden>
+  <form id="login-form" class="login" autocomplete="on">
+    <img src="icon-192.png" alt="" class="login-logo">
+    <h1>Claude Remoto</h1>
+    <p class="muted">Entre para ver as sessões deste PC.</p>
+    <p id="login-notice" class="notice" hidden>A senha ainda não foi definida. No PC, rode <code>ccr passwd</code>.</p>
+    <label>Usuário <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Senha <input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit" class="primary">Entrar</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </form>
+</section>
+
+<section id="v-list" class="view" hidden>
+  <header class="bar">
+    <h1>Sessões</h1>
+    <span id="list-status" class="muted small"></span>
+    <button id="btn-logout" class="ghost small">Sair</button>
+  </header>
+  <main id="session-list" class="list"></main>
+  <p id="list-empty" class="empty" hidden>Nenhuma sessão aberta.<br><span class="muted">Abra um <code>claude</code> ou <code>claude-egoeimi</code> no PC e ele aparece aqui.</span></p>
+</section>
+
+<section id="v-session" class="view session" hidden>
+  <header class="bar">
+    <button id="btn-back" class="ghost icon" aria-label="Voltar">‹</button>
+    <div class="titles">
+      <div id="s-title" class="s-title"></div>
+      <div id="s-sub" class="muted small s-sub"></div>
+    </div>
+    <span id="s-conn" class="dot" title="conexão"></span>
+  </header>
+  <div class="tools">
+    <button id="btn-fit" class="chip" aria-pressed="false" title="Usa o tamanho da tela do celular no terminal">Tamanho do celular</button>
+    <button id="btn-redraw" class="chip" title="Pede para o claude redesenhar a tela">Redesenhar</button>
+    <button id="btn-zoom-out" class="chip" aria-label="Diminuir fonte">A−</button>
+    <button id="btn-zoom-in" class="chip" aria-label="Aumentar fonte">A+</button>
+  </div>
+  <div id="term-wrap" class="term-wrap"><div id="term"></div></div>
+  <div id="s-ended" class="endbar" hidden>Sessão encerrada.</div>
+  <div class="keys" id="keys">
+    <button data-k="esc">Esc</button>
+    <button data-k="ctrlc">^C</button>
+    <button data-k="stab">⇧Tab</button>
+    <button data-k="tab">Tab</button>
+    <button data-k="up">↑</button>
+    <button data-k="down">↓</button>
+    <button data-k="left">←</button>
+    <button data-k="right">→</button>
+    <button data-k="enter">⏎</button>
+    <button data-k="bs">⌫</button>
+    <button data-k="1">1</button>
+    <button data-k="2">2</button>
+    <button data-k="3">3</button>
+  </div>
+  <form id="composer" class="composer">
+    <textarea id="msg" rows="1" placeholder="Mensagem para o Claude…" autocapitalize="sentences"></textarea>
+    <button type="submit" class="primary send" aria-label="Enviar">➤</button>
+  </form>
+</section>
+
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

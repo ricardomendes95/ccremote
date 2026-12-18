@@ -1,0 +1,10 @@
+/ccr
+/ccremote
+*.exe
+target/
+.env*
+.claude/settings.local.json
+*.log
+config.json
+tokens.json
+dist/
